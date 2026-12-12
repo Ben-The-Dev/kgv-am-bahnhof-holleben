@@ -973,6 +973,77 @@ nav {
 
 .satzung-toc li:hover { color: var(--accent); text-decoration: underline; }
 
+/* Satzung als PDF: Ansehen & Herunterladen */
+.satzung-doc {
+  background: var(--white);
+  border: 1px solid var(--green-pale);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 2.5rem;
+  box-shadow: 0 4px 14px var(--shadow);
+}
+
+.satzung-doc-head {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem 1.25rem;
+  padding: 1.25rem 1.5rem;
+  background: var(--green-mist);
+  border-bottom: 1px solid var(--green-pale);
+}
+
+.satzung-doc-icon { font-size: 2rem; flex-shrink: 0; }
+.satzung-doc-info { flex: 1 1 240px; min-width: 0; }
+.satzung-doc-info h3 {
+  font-family: 'Playfair Display', serif;
+  color: var(--green-deep);
+  font-size: 1.1rem;
+  margin-bottom: 0.2rem;
+}
+.satzung-doc-info p { font-size: 0.8rem; color: #666; }
+
+.satzung-doc-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--green-mid);
+  border: 1px solid var(--green-light);
+  padding: 0.75rem 1.25rem;
+  font-family: 'Source Serif 4', serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-radius: 3px;
+  text-decoration: none;
+  display: inline-block;
+  transition: all 0.2s;
+}
+.btn-ghost:hover { background: var(--green-mid); color: var(--white); }
+
+.satzung-doc-viewer object {
+  display: block;
+  width: 100%;
+  height: 80vh;
+  min-height: 520px;
+  border: 0;
+}
+
+.satzung-doc-fallback {
+  padding: 1.5rem;
+  font-size: 0.9rem;
+  color: #444;
+}
+.satzung-doc-fallback a { color: var(--green-mid); font-weight: 600; }
+
+/* Auf Smartphones zeigen viele Browser eingebettete PDFs nicht an – dort nur die Buttons */
+@media (max-width: 720px) {
+  .satzung-doc-viewer { display: none; }
+  .satzung-doc-actions { width: 100%; }
+  .satzung-doc-actions a { flex: 1 1 auto; text-align: center; }
+}
+
 .satzung-section {
   background: var(--white);
   border-radius: 8px;

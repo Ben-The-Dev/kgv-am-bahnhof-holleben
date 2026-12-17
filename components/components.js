@@ -1,13 +1,11 @@
 (function () {
-  // Set base href first
+  var siteRoot = new URL('../', document.currentScript.src);
+
   var base = document.createElement('base');
-  base.href = location.hostname === 'localhost' 
-    ? '/kgv-am-bahnhof-holleben/'
-    : '/kgv-am-bahnhof-holleben/';
+  base.href = siteRoot.href;
   document.head.insertBefore(base, document.head.firstChild);
 
-  // Always fetch components relative to repo root
-  var root = base.href + 'components/';
+  var root = siteRoot.href + 'components/';
 
   function loadComponent(id, url) {
     return fetch(url)
@@ -32,10 +30,10 @@
     loadComponent('nav-placeholder',    root + 'nav.html'),
     loadComponent('footer-placeholder', root + 'footer.html'),
   ]).then(function () {
-    var path = location.pathname.replace(/\/$/, '') || '/kgv-am-bahnhof-holleben/aktuelles.html';
+    var path = location.pathname.replace(/\/$/, '') || siteRoot.pathname + 'aktuelles.html';
     document.querySelectorAll('.nav-links a').forEach(function (a) {
       var href = new URL(a.href).pathname;
-      if (href === path || (path.startsWith('/kgv-am-bahnhof-holleben/parzellen') && href.includes('/parzellen'))) {
+      if (href === path || (path.startsWith(siteRoot.pathname + 'parzellen') && href.includes('/parzellen'))) {
         a.classList.add('active');
       }
     });

@@ -1,11 +1,17 @@
 (function () {
-  var siteRoot = new URL('../', document.currentScript.src);
+  // Basis-Pfad der Website bestimmen:
+  // - eigene Domain (kgv-am-bahnhof-holleben.de) und lokaler Server: "/"
+  // - GitHub-Pages-Adresse (…github.io/kgv-am-bahnhof-holleben/): "/kgv-am-bahnhof-holleben/"
+  var basePath = location.hostname.endsWith('github.io')
+    ? '/kgv-am-bahnhof-holleben/'
+    : '/';
 
   var base = document.createElement('base');
-  base.href = siteRoot.href;
+  base.href = basePath;
   document.head.insertBefore(base, document.head.firstChild);
 
-  var root = siteRoot.href + 'components/';
+  // Komponenten immer relativ zum Website-Stamm laden
+  var root = basePath + 'components/';
 
   function loadComponent(id, url) {
     return fetch(url)
@@ -30,10 +36,13 @@
     loadComponent('nav-placeholder',    root + 'nav.html'),
     loadComponent('footer-placeholder', root + 'footer.html'),
   ]).then(function () {
-    var path = location.pathname.replace(/\/$/, '') || siteRoot.pathname + 'aktuelles.html';
+    // Aktiven Menüpunkt markieren
+    var path = location.pathname;
+    if (path === basePath || path === basePath + 'index.html') path = basePath + 'aktuelles.html';
+    var inParzellen = path.indexOf(basePath + 'parzellen/') === 0;
     document.querySelectorAll('.nav-links a').forEach(function (a) {
       var href = new URL(a.href).pathname;
-      if (href === path || (path.startsWith(siteRoot.pathname + 'parzellen') && href.includes('/parzellen'))) {
+      if (href === path || (inParzellen && href.indexOf(basePath + 'parzellen/') === 0)) {
         a.classList.add('active');
       }
     });
